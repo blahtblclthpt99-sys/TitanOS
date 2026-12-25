@@ -194,17 +194,17 @@ test('Android release builds use the active production Supabase auth project', (
   assert.match(codemagic, /sb_publishable_tVLR58SR1KgOYqDbLaqNJA_r9ML0nLI/);
 });
 
-test('Codemagic signed Android workflow attaches the configured signing group', () => {
+test('Codemagic signed Android workflow uses app-level secrets without a missing variable group', () => {
   const codemagic = read('codemagic.yaml');
   const diagnostic = codemagic.split('  titanos-code42-diagnostic:')[1]?.split('  titanos-code42-signed:')[0] ?? '';
   const signed = codemagic.split('  titanos-code42-signed:')[1] ?? '';
   assert.ok(diagnostic.length > 0, 'diagnostic workflow must exist');
   assert.ok(signed.length > 0, 'signed workflow must exist');
-  assert.doesNotMatch(diagnostic, /titanos_android_signing/);
-  assert.match(signed, /groups:\s*\n\s*- titanos_android_signing/);
-  assert.match(signed, /Preflight signing secret availability \(names only\)/);
+  assert.doesNotMatch(codemagic, /titanos_android_signing/);
+  assert.match(signed, /Preflight signing secret availability \\(names only\\)/);
   assert.match(signed, /printf '%s: present/);
   assert.match(signed, /printf '%s: MISSING/);
+  assert.match(signed, /Missing Codemagic signing secret/);
   for (const name of ['ANDROID_KEYSTORE_BASE64', 'ANDROID_KEYSTORE_PASSWORD', 'ANDROID_KEY_ALIAS', 'ANDROID_KEY_PASSWORD']) {
     assert.match(signed, new RegExp(name));
   }

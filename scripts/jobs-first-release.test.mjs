@@ -201,7 +201,7 @@ test('Codemagic signed Android workflow uses app-level secrets without a missing
   assert.ok(diagnostic.length > 0, 'diagnostic workflow must exist');
   assert.ok(signed.length > 0, 'signed workflow must exist');
   assert.doesNotMatch(codemagic, /titanos_android_signing/);
-  assert.match(signed, /Preflight signing secret availability \\(names only\\)/);
+  assert.match(signed, /Preflight signing secret availability \(names only\)/);
   assert.match(signed, /printf '%s: present/);
   assert.match(signed, /printf '%s: MISSING/);
   assert.match(signed, /Missing Codemagic signing secret/);
